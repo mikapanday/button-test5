@@ -1,0 +1,711 @@
+:root{
+  --bg0:#070A12;
+  --bg1:#0B1230;
+  --card: rgba(255,255,255,.06);
+  --text: rgba(255,255,255,.92);
+  --muted: rgba(255,255,255,.65);
+  --shadow: 0 22px 60px rgba(0,0,0,.55);
+  --shadow-soft: 0 16px 45px rgba(0,0,0,.35);
+  --r: 16px;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  color:var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background:
+    radial-gradient(1200px 900px at 18% 10%, rgba(142, 84, 255,.35), transparent 60%),
+    radial-gradient(900px 800px at 85% 20%, rgba(0, 209, 255,.28), transparent 60%),
+    radial-gradient(900px 900px at 50% 95%, rgba(255, 92, 190,.22), transparent 55%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  overflow-x:hidden;
+}
+
+.stage{
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 18px 44px;
+}
+
+.top{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.kicker{
+  display:inline-block;
+  font-size: 12px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+h1{
+  margin:0;
+  font-size: clamp(24px, 3.2vw, 36px);
+  line-height:1.06;
+}
+
+.top p{
+  margin: 10px 0 0;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.grid{
+  margin-top: 22px;
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (min-width: 760px){
+  .grid{ grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+}
+
+.foot{
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-weight: 600; }
+
+/* Shared button base */
+.btn{
+  position:relative;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  border-radius: 18px;
+  padding: 16px 14px;
+  min-height: 64px;
+  width: 100%;
+  cursor: pointer;
+  user-select:none;
+  -webkit-tap-highlight-color: transparent;
+  transform: translateZ(0);
+  transition: transform .18s ease, filter .18s ease;
+  outline: none;
+}
+.btn .txt{
+  position:relative;
+  z-index: 3;
+  display:inline-flex;
+  gap: 10px;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  font-weight: 650;
+  letter-spacing: .01em;
+}
+.btn:active{ transform: translateY(1px) scale(.995); }
+.btn:focus-visible{
+  outline: 3px solid rgba(255,255,255,.25);
+  outline-offset: 3px;
+}
+
+/* Ripple element created by JS */
+.ripple{
+  position:absolute;
+  inset:auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  pointer-events:none;
+  z-index: 2;
+  transform: translate(-50%,-50%) scale(0);
+  opacity: .65;
+  filter: blur(.1px);
+  animation: ripple .62s ease-out forwards;
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.95), rgba(255,255,255,.28) 30%, rgba(255,255,255,0) 70%);
+}
+@keyframes ripple{
+  to{
+    transform: translate(-50%,-50%) scale(18);
+    opacity: 0;
+  }
+}
+
+/* Sparkles from JS */
+.spark{
+  position:absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.1));
+  pointer-events:none;
+  z-index: 4;
+  transform: translate(-50%,-50%) rotate(45deg);
+  animation: spark .55s ease-out forwards;
+  mix-blend-mode: screen;
+}
+@keyframes spark{
+  to{
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(145deg) scale(.15);
+    opacity: 0;
+    filter: blur(1px);
+  }
+}
+
+/* ===========================
+   01) Aurora Sheen (gradient + sheen sweep)
+   =========================== */
+.b01{
+  border-radius: 20px;
+  background:
+    radial-gradient(120px 90px at 20% 0%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(140px 140px at 80% 110%, rgba(255,255,255,.22), transparent 60%),
+    linear-gradient(135deg, rgba(82,255,203,.85), rgba(123,68,255,.85), rgba(255,74,179,.75));
+  box-shadow: 0 18px 44px rgba(125, 82, 255,.22), 0 18px 60px rgba(0,0,0,.35);
+  overflow:hidden;
+}
+.b01::before{
+  content:"";
+  position:absolute;
+  inset:-60px;
+  background:
+    linear-gradient(110deg, transparent 25%, rgba(255,255,255,.8) 37%, transparent 50%);
+  transform: translateX(-70%) rotate(8deg);
+  opacity:.0;
+  z-index: 2;
+}
+.b01:hover{ transform: translateY(-2px); filter: saturate(1.05) contrast(1.02); }
+.b01:hover::before{
+  opacity:.35;
+  animation: sheen 1.05s ease-out;
+}
+@keyframes sheen{
+  from{ transform: translateX(-80%) rotate(8deg); }
+  to{ transform: translateX(65%) rotate(8deg); }
+}
+
+/* ===========================
+   02) Glass Prism (glass + refraction)
+   =========================== */
+.b02{
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03)),
+    radial-gradient(220px 120px at 20% 0%, rgba(0, 255, 224,.18), transparent 70%),
+    radial-gradient(220px 160px at 80% 120%, rgba(255, 75, 214,.18), transparent 70%);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,.16);
+  overflow:hidden;
+}
+.b02::before{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  background:
+    radial-gradient(120px 70px at 15% 20%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(220px 130px at 85% 100%, rgba(255,255,255,.22), transparent 60%),
+    linear-gradient(120deg, rgba(255,255,255,.0) 0%, rgba(255,255,255,.26) 22%, rgba(255,255,255,.0) 50%);
+  opacity:.35;
+}
+.b02::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: conic-gradient(from 90deg, rgba(0,255,242,.0), rgba(0,255,242,.16), rgba(255, 115, 235,.16), rgba(0,255,242,.0));
+  mix-blend-mode: overlay;
+  opacity:.25;
+  filter: blur(10px);
+}
+.b02:hover{
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.26);
+}
+
+/* ===========================
+   03) Neon Wire (outline neon + scanline)
+   =========================== */
+.b03{
+  border-radius: 999px;
+  background: rgba(0,0,0,.25);
+  border: 1px solid rgba(0, 255, 229,.35);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.05) inset,
+    0 18px 55px rgba(0,0,0,.4),
+    0 0 22px rgba(0, 255, 229,.18);
+  overflow:hidden;
+}
+.b03 .txt{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.b03::before{
+  content:"";
+  position:absolute;
+  inset: -3px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(0,255,229,.0), rgba(0,255,229,.65), rgba(0,255,229,.0));
+  transform: translateX(-70%);
+  opacity:.0;
+  filter: blur(1px);
+}
+.b03::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.03) 1px, transparent 1px, transparent 4px);
+  opacity:.0;
+}
+.b03:hover{ transform: translateY(-2px); }
+.b03:hover::before{ opacity:.75; animation: wire 1.0s ease-out; }
+.b03:hover::after{ opacity:.35; }
+@keyframes wire{
+  to{ transform: translateX(70%); opacity:0; }
+}
+
+/* ===========================
+   04) Pixel Burst (hard edges + pop)
+   =========================== */
+.b04{
+  border-radius: 10px;
+  background:
+    linear-gradient(135deg, #0c1a2b, #111a34);
+  box-shadow: 0 16px 0 rgba(0,0,0,.25), 0 20px 55px rgba(0,0,0,.45);
+  border: 2px solid rgba(255,255,255,.08);
+  image-rendering: pixelated;
+  overflow:hidden;
+}
+.b04::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255,.0), rgba(255, 255, 255,.18), rgba(255, 255, 255,.0));
+  transform: translateX(-90%);
+  opacity:.0;
+}
+.b04::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:
+    linear-gradient(0deg, transparent 0 40%, rgba(255, 95, 199,.18) 40% 60%, transparent 60%),
+    linear-gradient(90deg, transparent 0 35%, rgba(0, 223, 255,.18) 35% 55%, transparent 55%);
+  mix-blend-mode: screen;
+  opacity:.0;
+}
+.b04:hover{
+  transform: translateY(-2px);
+  filter: contrast(1.1) saturate(1.1);
+}
+.b04:hover::before{ opacity:.7; animation: pixelSwipe .55s steps(6) forwards; }
+.b04:hover::after{ opacity:.7; animation: pixelPop .55s steps(5) forwards; }
+@keyframes pixelSwipe{ to{ transform: translateX(90%);} }
+@keyframes pixelPop{
+  0%{ transform: translateY(18px); }
+  100%{ transform: translateY(-18px); opacity:0; }
+}
+
+/* ===========================
+   05) Liquid Ink (blobby + ink)
+   =========================== */
+.b05{
+  border-radius: 24px;
+  background: radial-gradient(120% 160% at 30% 10%, rgba(255,255,255,.10), transparent 45%),
+              linear-gradient(135deg, #14192b, #070a12);
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 26px 70px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+.b05::before{
+  content:"";
+  position:absolute;
+  left:-40%;
+  top:-55%;
+  width: 180%;
+  height: 210%;
+  background:
+    radial-gradient(circle at 30% 40%, rgba(94, 255, 215,.85), rgba(94, 255, 215,0) 48%),
+    radial-gradient(circle at 70% 55%, rgba(255, 104, 207,.85), rgba(255, 104, 207,0) 52%),
+    radial-gradient(circle at 55% 85%, rgba(90, 144, 255,.85), rgba(90, 144, 255,0) 55%);
+  filter: blur(18px) saturate(1.15);
+  opacity:.55;
+  transform: translate3d(0,0,0) rotate(0deg);
+  animation: ink 6.5s ease-in-out infinite;
+}
+.b05::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: radial-gradient(60px 30px at 35% 35%, rgba(255,255,255,.18), transparent 60%);
+  opacity:.25;
+}
+.b05:hover{ transform: translateY(-2px); }
+@keyframes ink{
+  0%{ transform: rotate(0deg) translateY(0); }
+  50%{ transform: rotate(10deg) translateY(6px); }
+  100%{ transform: rotate(0deg) translateY(0); }
+}
+
+/* ===========================
+   06) 3D Candy (chunky + candy gloss)
+   =========================== */
+.b06{
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.02)),
+    linear-gradient(135deg, #ff4aa9, #7a49ff);
+  box-shadow:
+    0 14px 0 rgba(26, 9, 56,.55),
+    0 30px 60px rgba(0,0,0,.35);
+  overflow:hidden;
+}
+.b06::before{
+  content:"";
+  position:absolute;
+  inset: 10px 10px auto 10px;
+  height: 24px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0));
+  opacity:.75;
+}
+.b06:active{
+  transform: translateY(9px);
+  box-shadow:
+    0 5px 0 rgba(26, 9, 56,.55),
+    0 14px 30px rgba(0,0,0,.35);
+}
+
+/* ===========================
+   07) Glitch Tape (CRT glitch)
+   =========================== */
+.b07{
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.13);
+  box-shadow: 0 26px 70px rgba(0,0,0,.52);
+  overflow:hidden;
+}
+.b07 .txt{
+  letter-spacing:.08em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.b07::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background:
+    linear-gradient(90deg, rgba(255, 64, 180,.0), rgba(255, 64, 180,.25), rgba(0, 231, 255,.25), rgba(255, 64, 180,.0));
+  transform: translateX(-30%);
+  mix-blend-mode: screen;
+  opacity:.35;
+}
+.b07::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.04) 1px, transparent 1px, transparent 3px);
+  opacity:.25;
+}
+.b07:hover{ transform: translateY(-2px); }
+.b07.glitching{ animation: glitch .28s steps(2) 1; }
+.b07.glitching .txt{ animation: glitchText .28s steps(2) 1; }
+@keyframes glitch{
+  0%{ transform: translateY(-2px) translateX(0); filter: hue-rotate(0deg); }
+  30%{ transform: translateY(-2px) translateX(-3px); }
+  60%{ transform: translateY(-2px) translateX(3px); filter: hue-rotate(30deg); }
+  100%{ transform: translateY(-2px) translateX(0); filter: hue-rotate(0deg); }
+}
+@keyframes glitchText{
+  0%{ text-shadow: 0 0 0 rgba(0,0,0,0); }
+  40%{ text-shadow: -2px 0 rgba(0,231,255,.7), 2px 0 rgba(255,64,180,.7); }
+  100%{ text-shadow: 0 0 0 rgba(0,0,0,0); }
+}
+
+/* ===========================
+   08) Foil Stamp (metallic + micro-noise)
+   =========================== */
+.b08{
+  border-radius: 999px;
+  color: rgba(10,12,18,.92);
+  background:
+    linear-gradient(130deg, #f7f0c6, #f2b8ff 32%, #9df5ff 60%, #f7f0c6);
+  box-shadow: 0 22px 60px rgba(0,0,0,.35);
+  overflow:hidden;
+}
+.b08::before{
+  content:"";
+  position:absolute;
+  inset:-80px;
+  background:
+    repeating-linear-gradient(110deg, rgba(255,255,255,.0) 0 10px, rgba(255,255,255,.20) 10px 11px),
+    linear-gradient(110deg, rgba(255,255,255,.0), rgba(255,255,255,.40), rgba(255,255,255,.0));
+  opacity:.35;
+  transform: translateX(-35%) rotate(8deg);
+  filter: blur(1px);
+}
+.b08::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(200px 120px at 40% 0%, rgba(255,255,255,.65), transparent 60%),
+    radial-gradient(220px 140px at 70% 120%, rgba(255,255,255,.25), transparent 60%);
+  opacity:.35;
+}
+.b08:hover{ transform: translateY(-2px); }
+.b08:hover::before{ animation: foil 1.15s ease-in-out; opacity:.6; }
+@keyframes foil{
+  0%{ transform: translateX(-55%) rotate(8deg); }
+  100%{ transform: translateX(55%) rotate(8deg); opacity:0; }
+}
+
+/* ===========================
+   09) Soft Clay (neumorphism-ish clay)
+   =========================== */
+.b09{
+  border-radius: 26px;
+  background:
+    radial-gradient(120px 80px at 25% 20%, rgba(255,255,255,.12), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow:
+    0 24px 60px rgba(0,0,0,.35),
+    0 1px 0 rgba(255,255,255,.10) inset,
+    0 -1px 0 rgba(0,0,0,.25) inset;
+}
+.b09:hover{
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+.b09:active{
+  transform: translateY(0px);
+  box-shadow:
+    0 18px 40px rgba(0,0,0,.35),
+    0 0 0 rgba(255,255,255,.0) inset,
+    0 0 0 rgba(0,0,0,.0) inset;
+}
+
+/* ===========================
+   10) Orbit Rings (rings orbit on hover)
+   =========================== */
+.b10{
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.14);
+  box-shadow: 0 26px 70px rgba(0,0,0,.48);
+  overflow:hidden;
+}
+.b10::before,
+.b10::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width: 140px;
+  height: 140px;
+  border-radius: 999px;
+  transform: translate(-50%,-50%);
+  border: 2px solid rgba(0, 227, 255,.22);
+  filter: drop-shadow(0 0 14px rgba(0, 227, 255,.15));
+  opacity:.65;
+}
+.b10::after{
+  width: 92px;
+  height: 92px;
+  border-color: rgba(255, 92, 190,.22);
+  filter: drop-shadow(0 0 14px rgba(255, 92, 190,.14));
+}
+.b10:hover{ transform: translateY(-2px); }
+.b10:hover::before{ animation: orbit 1.15s cubic-bezier(.2,.85,.2,1) infinite; }
+.b10:hover::after{ animation: orbit 1.15s cubic-bezier(.2,.85,.2,1) infinite reverse; }
+@keyframes orbit{
+  0%{ transform: translate(-50%,-50%) rotate(0deg) translateX(10px) rotate(0deg); }
+  100%{ transform: translate(-50%,-50%) rotate(360deg) translateX(10px) rotate(-360deg); }
+}
+
+/* ===========================
+   11) Cosmic Dust (starfield + parallax glow)
+   =========================== */
+.b11{
+  border-radius: 22px;
+  background:
+    radial-gradient(120px 120px at 20% 0%, rgba(255,255,255,.12), transparent 60%),
+    radial-gradient(220px 160px at 85% 115%, rgba(111, 255, 209,.14), transparent 60%),
+    linear-gradient(135deg, #0b0f22, #070a12);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 26px 70px rgba(0,0,0,.52);
+  overflow:hidden;
+}
+.b11::before{
+  content:"";
+  position:absolute;
+  inset:-30px;
+  background:
+    radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,.85), transparent 60%),
+    radial-gradient(1px 1px at 28% 45%, rgba(255,255,255,.65), transparent 60%),
+    radial-gradient(2px 2px at 62% 25%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(1px 1px at 78% 55%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(2px 2px at 44% 78%, rgba(255,255,255,.75), transparent 60%),
+    radial-gradient(1px 1px at 86% 82%, rgba(255,255,255,.55), transparent 60%);
+  opacity:.55;
+  animation: drift 7s ease-in-out infinite;
+}
+.b11::after{
+  content:"";
+  position:absolute;
+  inset:-60px;
+  background:
+    radial-gradient(220px 160px at 30% 60%, rgba(255, 92, 190,.22), transparent 60%),
+    radial-gradient(220px 160px at 70% 30%, rgba(0, 227, 255,.18), transparent 60%);
+  filter: blur(18px);
+  opacity:.55;
+  animation: drift2 8.5s ease-in-out infinite;
+}
+.b11:hover{ transform: translateY(-2px); }
+@keyframes drift{
+  0%{ transform: translate3d(0,0,0); }
+  50%{ transform: translate3d(10px,-8px,0); opacity:.75; }
+  100%{ transform: translate3d(0,0,0); }
+}
+@keyframes drift2{
+  0%{ transform: translate3d(0,0,0); }
+  50%{ transform: translate3d(-12px,10px,0); opacity:.7; }
+  100%{ transform: translate3d(0,0,0); }
+}
+
+/* ===========================
+   12) Carbon Edge (carbon weave + hot edge)
+   =========================== */
+.b12{
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 26px 70px rgba(0,0,0,.55);
+  overflow:hidden;
+}
+.b12::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.04) 0 6px, rgba(0,0,0,.0) 6px 12px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.02) 0 7px, rgba(0,0,0,.0) 7px 14px);
+  opacity:.55;
+}
+.b12::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: linear-gradient(90deg, rgba(255,92,190,0), rgba(255,92,190,.35), rgba(0,227,255,.35), rgba(255,92,190,0));
+  opacity:.0;
+  filter: blur(8px);
+}
+.b12:hover{ transform: translateY(-2px); }
+.b12:hover::after{ opacity:.8; animation: edge 1.0s ease-out; }
+@keyframes edge{
+  from{ transform: translateX(-60%); opacity:.8; }
+  to{ transform: translateX(60%); opacity:0; }
+}
+
+/* ===========================
+   13) Paper Cut (paper layers + torn shadow)
+   =========================== */
+.b13{
+  border-radius: 12px;
+  color: rgba(10,12,18,.92);
+  background: linear-gradient(180deg, #fff, #f2f3ff);
+  box-shadow:
+    0 18px 45px rgba(0,0,0,.35),
+    0 0 0 1px rgba(0,0,0,.06) inset;
+  overflow:hidden;
+}
+.b13::before{
+  content:"";
+  position:absolute;
+  inset:auto -20px 0 -20px;
+  height: 26px;
+  background:
+    radial-gradient(14px 10px at 10% 20%, rgba(0,0,0,.10), transparent 70%),
+    radial-gradient(18px 12px at 25% 50%, rgba(0,0,0,.10), transparent 70%),
+    radial-gradient(16px 11px at 40% 30%, rgba(0,0,0,.10), transparent 70%),
+    radial-gradient(20px 14px at 58% 40%, rgba(0,0,0,.10), transparent 70%),
+    radial-gradient(16px 11px at 72% 30%, rgba(0,0,0,.10), transparent 70%),
+    radial-gradient(18px 12px at 88% 50%, rgba(0,0,0,.10), transparent 70%);
+  transform: translateY(14px);
+  opacity:.55;
+  filter: blur(1px);
+}
+.b13::after{
+  content:"";
+  position:absolute;
+  inset: 8px;
+  border-radius: 10px;
+  background:
+    radial-gradient(120px 60px at 30% 0%, rgba(0, 227, 255,.18), transparent 60%),
+    radial-gradient(120px 60px at 70% 110%, rgba(255, 92, 190,.18), transparent 60%);
+  opacity:.7;
+  mix-blend-mode: multiply;
+}
+.b13:hover{ transform: translateY(-2px) rotate(-.25deg); }
+.b13:active{ transform: translateY(0px) rotate(0deg); }
+
+/* ===========================
+   14) Heatwave (lava gradient + distortion)
+   =========================== */
+.b14{
+  border-radius: 22px;
+  background:
+    radial-gradient(120px 80px at 20% 20%, rgba(255,255,255,.18), transparent 60%),
+    linear-gradient(135deg, #ffb000, #ff2a67 35%, #7a2cff 70%, #00d9ff);
+  box-shadow:
+    0 26px 70px rgba(0,0,0,.5),
+    0 0 0 1px rgba(255,255,255,.10) inset;
+  overflow:hidden;
+}
+.b14::before{
+  content:"";
+  position:absolute;
+  inset:-40px;
+  background:
+    repeating-radial-gradient(circle at 30% 40%, rgba(255,255,255,.0) 0 14px, rgba(255,255,255,.12) 14px 16px);
+  opacity:.18;
+  filter: blur(3px);
+  transform: translate3d(0,0,0);
+  animation: heat 3.6s ease-in-out infinite;
+}
+.b14::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 45%, transparent 60%);
+  transform: translateX(-70%) rotate(8deg);
+  opacity:.0;
+}
+.b14:hover{ transform: translateY(-2px); filter: saturate(1.08) contrast(1.03); }
+.b14:hover::after{ opacity:.35; animation: sheen 1.05s ease-out; }
+@keyframes heat{
+  0%{ transform: translate3d(-8px,6px,0) rotate(-2deg); }
+  50%{ transform: translate3d(10px,-8px,0) rotate(2deg); }
+  100%{ transform: translate3d(-8px,6px,0) rotate(-2deg); }
+}
+
+/* Magnetic effect uses CSS variables set by JS */
+.btn[data-magnetic="on"]{
+  transform: translate3d(var(--mx,0px), var(--my,0px), 0) translateY(-2px);
+}
+.btn[data-magnetic="on"]:active{
+  transform: translate3d(var(--mx,0px), var(--my,0px), 0) translateY(0px) scale(.995);
+}
+
+
